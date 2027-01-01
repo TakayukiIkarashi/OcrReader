@@ -16,6 +16,22 @@ Windows OCR機能を使用して画像からテキストを抽出し、JSON形�
 - **日本語・英語対応**: Windows標準のOCRエンジンを使用
 - **ファイル名の自動管理**: 出力先を省略したときは、既存ファイルがあると番号を付けて保存
 
+## 実行例
+
+自分で作った見本の画像を、ビルドした EXE で読み取った例です。
+
+<p align="center">
+<a href="docs/img/sample-json.png"><img src="docs/img/sample-json.png" alt="日本語と英数字の見本画像と、そこから出力された JSON の先頭の部分" width="100%"></a>
+</p>
+
+<sub>左は見本の画像、右は実際に出力された JSON の先頭の部分です（長い行は「…」で省略しています）。</sub>
+
+<p align="center">
+<a href="docs/img/sample-boxes.png"><img src="docs/img/sample-boxes.png" alt="見本画像の認識された単語ごとに枠を重ねた図" width="100%"></a>
+</p>
+
+<sub>出力された JSON の Left・Top・Right・Bottom を、見本の画像に枠で重ねた図です。</sub>
+
 ## はじめにビルドする
 
 このリポジトリに EXE は入っていません。.NET 8 SDK を入れた Windows で、次のコマンドでビルドします。
