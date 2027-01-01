@@ -25,6 +25,7 @@ Windows OCR機能を使用して画像からテキストを抽出し、JSON形�
 </p>
 
 <sub>左は見本の画像、右は実際に出力された JSON の先頭の部分です（長い行は「…」で省略しています）。</sub>
+<br><sub>この例では、「りんご」の「ご」を「こ」、「Sample」の l を I、「No.」の o を O と読み違えています。</sub>
 
 <p align="center">
 <a href="docs/img/sample-boxes.png"><img src="docs/img/sample-boxes.png" alt="見本画像の認識された単語ごとに枠を重ねた図" width="100%"></a>
