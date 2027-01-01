@@ -2,18 +2,50 @@
 
 Windows OCR機能を使用して画像からテキストを抽出し、JSON形式で出力するコンソールアプリケーションです。
 
+<p align="center">
+<a href="docs/img/cover.png"><img src="docs/img/cover.png" alt="OCR Reader の表紙。画像から JSON を作ることを示す図" width="100%"></a>
+</p>
+
+<sub>表紙の図は、処理の流れを示した説明の図です。実行結果の写真ではありません。</sub>
+
 ## 特徴
 
 - **単一EXEファイル**: すべての依存ライブラリを含む約40MBの自己完結型アプリケーション
 - **簡単な操作**: 画像ファイルを指定するだけで、自動的にJSONファイルが生成されます
 - **詳細な位置情報**: 認識された各単語の座標（BoundingRect）を含む詳細なJSON出力
 - **日本語・英語対応**: Windows標準のOCRエンジンを使用
-- **ファイル名の自動管理**: 既存ファイルがある場合は自動的に番号を付けて保存
+- **ファイル名の自動管理**: 出力先を省略したときは、既存ファイルがあると番号を付けて保存
 
-## 実行ファイルの場所
+## 実行例
+
+自分で作った見本の画像を、ビルドした EXE で読み取った例です。
+
+<p align="center">
+<a href="docs/img/sample-json.png"><img src="docs/img/sample-json.png" alt="日本語と英数字の見本画像と、そこから出力された JSON の先頭の部分" width="100%"></a>
+</p>
+
+<sub>左は見本の画像、右は実際に出力された JSON の先頭の部分です（長い行は「…」で省略しています）。</sub>
+<br><sub>この例では、「りんご」の「ご」を「こ」、「Sample」の l を I、「No.」の o を O と読み違えています。</sub>
+
+<p align="center">
+<a href="docs/img/sample-boxes.png"><img src="docs/img/sample-boxes.png" alt="見本画像の認識された単語ごとに枠を重ねた図" width="100%"></a>
+</p>
+
+<sub>出力された JSON の Left・Top・Right・Bottom を、見本の画像に枠で重ねた図です。</sub>
+
+## はじめにビルドする
+
+このリポジトリに EXE は入っていません。.NET 8 SDK を入れた Windows で、次のコマンドでビルドします。
+
+```cmd
+cd OcrReader
+dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
+```
+
+実行ファイルは次の場所にできます。
 
 ```
-OcrReader\bin\Release\net8.0-windows10.0.17763.0\win-x64\publish\OcrReader.exe
+bin\Release\net8.0-windows10.0.17763.0\win-x64\publish\OcrReader.exe
 ```
 
 この1つのEXEファイルだけで動作します（.NET Runtimeのインストール不要）。
@@ -42,7 +74,7 @@ OcrReader.exe C:\Images\document.png
 OcrReader.exe C:\Images\document.png C:\Output\result.json
 ```
 
-**結果**: `C:\Output\result.json` が作成されます
+**結果**: `C:\Output\result.json` が作成されます。同じ名前のファイルがあると、**上書きされます**。
 
 #### パターン3: 同じファイルを複数回処理
 
@@ -75,6 +107,11 @@ OcrReader.exe photo.jpg
 - 同名のJSONファイルが既に存在する場合:
   - ファイル名の末尾に `(1)`, `(2)`, `(3)` ... と番号が付加されます
   - 既存ファイルが上書きされることはありません
+
+### 第二引数を指定した場合の動作
+
+- 指定したパスに出力します
+- 同名のファイルが既に存在する場合は、上書きします
 
 ## 出力JSON形式
 
@@ -121,7 +158,7 @@ OcrReader.exe photo.jpg
 ### JSON構造の説明
 
 - **Text**: 画像全体から認識されたテキストの結合文字列
-- **TextAngle**: テキストの角度（ラジアン）
+- **TextAngle**: テキストの角度（度）。検出できないときは `null` です
 - **Lines**: 認識されたテキスト行の配列
   - **Text**: その行のテキスト
   - **Words**: その行に含まれる単語の配列
@@ -138,7 +175,7 @@ OcrReader.exe photo.jpg
 
 - **OS**: Windows 10 (バージョン 1809以降) または Windows 11
 - **ランタイム**: 不要（自己完結型EXEファイル）
-- **言語パック**: 日本語OCRを使用する場合は、Windowsの言語設定で日本語がインストールされている必要があります
+- **言語パック**: 日本語OCRを使用する場合は、Windowsの言語設定で日本語を追加しておく必要があります
 
 ### 日本語言語パックの確認方法
 
@@ -187,7 +224,7 @@ OcrReader.exe photo.jpg
 
 ### 日本語が認識されない
 
-- Windowsの設定で日本語言語パックがインストールされているか確認してください
+- Windowsの設定で日本語言語パックが入っているか確認してください
 - 言語パックをインストール後、システムを再起動してください
 
 ## 開発情報
@@ -197,18 +234,6 @@ OcrReader.exe photo.jpg
 - **言語**: C# (.NET 8.0)
 - **OCRエンジン**: Windows.Media.Ocr (Windows Runtime API)
 - **画像処理**: Windows.Graphics.Imaging
-
-### ビルド方法
-
-```cmd
-cd OcrReader
-dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
-```
-
-ビルド後のEXEは以下に生成されます：
-```
-bin\Release\net8.0-windows10.0.17763.0\win-x64\publish\OcrReader.exe
-```
 
 ## バッチ処理の例
 
